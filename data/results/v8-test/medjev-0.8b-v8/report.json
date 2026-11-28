@@ -1,0 +1,173 @@
+{
+  "run": "runs/medjev-0.8b-v8",
+  "split": "test",
+  "dtype": "fp32",
+  "device": "cuda",
+  "records": 2895,
+  "questions": 31549,
+  "max_state": 2048,
+  "states_truncated": 33,
+  "micro_accuracy": 0.9058,
+  "macro_accuracy_over_questions": 0.9052,
+  "brier": 0.1385,
+  "majority_micro": 0.6198,
+  "latency_ms_per_record": {
+    "median": 180.96,
+    "p95": 229.5,
+    "mean": 185.15
+  },
+  "questions_per_second": 58.9,
+  "wall_seconds": 549.5,
+  "by_type": {
+    "noul": {
+      "questions": 5,
+      "n": 14475,
+      "micro_accuracy": 0.9392,
+      "macro_f1_mean": 0.9281,
+      "brier": 0.0924,
+      "majority_micro": 0.6743
+    },
+    "choice": {
+      "questions": 3,
+      "n": 8685,
+      "micro_accuracy": 0.91,
+      "macro_f1_mean": 0.8337,
+      "brier": 0.1342,
+      "majority_micro": 0.5963
+    },
+    "score": {
+      "questions": 3,
+      "n": 8389,
+      "micro_accuracy": 0.844,
+      "macro_f1_mean": 0.806,
+      "brier": 0.2227,
+      "majority_micro": 0.55
+    }
+  },
+  "per_question": {
+    "primary_diagnostic_modality": {
+      "type": "choice",
+      "n": 2895,
+      "accuracy": 0.8774,
+      "majority_class": 0.3668,
+      "lift_over_majority": 0.5105,
+      "macro_f1": 0.7938,
+      "brier": 0.1839,
+      "ece": 0.0288,
+      "mean_confidence": 0.9053
+    },
+    "principal_medical_therapy": {
+      "type": "choice",
+      "n": 2895,
+      "accuracy": 0.8566,
+      "majority_class": 0.5475,
+      "lift_over_majority": 0.3092,
+      "macro_f1": 0.7354,
+      "brier": 0.2122,
+      "ece": 0.0317,
+      "mean_confidence": 0.8878
+    },
+    "smoking_status": {
+      "type": "choice",
+      "n": 2895,
+      "accuracy": 0.9959,
+      "majority_class": 0.8746,
+      "lift_over_majority": 0.1212,
+      "macro_f1": 0.972,
+      "brier": 0.0064,
+      "ece": 0.0021,
+      "mean_confidence": 0.9979
+    },
+    "drug_therapy": {
+      "type": "noul",
+      "n": 2895,
+      "accuracy": 0.9485,
+      "majority_class": 0.561,
+      "lift_over_majority": 0.3876,
+      "macro_f1": 0.9475,
+      "brier": 0.0788,
+      "ece": 0.0145,
+      "mean_confidence": 0.963
+    },
+    "follow_up_planned": {
+      "type": "noul",
+      "n": 2895,
+      "accuracy": 0.9351,
+      "majority_class": 0.753,
+      "lift_over_majority": 0.182,
+      "macro_f1": 0.9111,
+      "brier": 0.0972,
+      "ece": 0.0215,
+      "mean_confidence": 0.9557
+    },
+    "hospital_admission": {
+      "type": "noul",
+      "n": 2895,
+      "accuracy": 0.9541,
+      "majority_class": 0.724,
+      "lift_over_majority": 0.2301,
+      "macro_f1": 0.942,
+      "brier": 0.0701,
+      "ece": 0.0102,
+      "mean_confidence": 0.9588
+    },
+    "prior_comorbidity": {
+      "type": "noul",
+      "n": 2895,
+      "accuracy": 0.905,
+      "majority_class": 0.6166,
+      "lift_over_majority": 0.2884,
+      "macro_f1": 0.8978,
+      "brier": 0.1443,
+      "ece": 0.0291,
+      "mean_confidence": 0.9325
+    },
+    "surgical_management": {
+      "type": "noul",
+      "n": 2895,
+      "accuracy": 0.9534,
+      "majority_class": 0.7171,
+      "lift_over_majority": 0.2363,
+      "macro_f1": 0.9419,
+      "brier": 0.0715,
+      "ece": 0.0142,
+      "mean_confidence": 0.9657
+    },
+    "diagnostic_workup_intensity": {
+      "type": "score",
+      "n": 2895,
+      "accuracy": 0.8328,
+      "majority_class": 0.4687,
+      "lift_over_majority": 0.3641,
+      "macro_f1": 0.818,
+      "brier": 0.2414,
+      "ece": 0.0427,
+      "mean_confidence": 0.8735,
+      "mean_abs_level_error": 0.1713
+    },
+    "symptom_severity": {
+      "type": "score",
+      "n": 2895,
+      "accuracy": 0.8618,
+      "majority_class": 0.6352,
+      "lift_over_majority": 0.2266,
+      "macro_f1": 0.7832,
+      "brier": 0.1966,
+      "ece": 0.0306,
+      "mean_confidence": 0.8923,
+      "mean_abs_level_error": 0.143
+    },
+    "treatment_response": {
+      "type": "score",
+      "n": 2599,
+      "accuracy": 0.8365,
+      "majority_class": 0.5456,
+      "lift_over_majority": 0.2909,
+      "macro_f1": 0.8169,
+      "brier": 0.2311,
+      "ece": 0.05,
+      "mean_confidence": 0.8864,
+      "mean_abs_level_error": 0.1731
+    }
+  }
+}

@@ -67,6 +67,9 @@ def main():
     ap.add_argument("--max_state", type=int, default=MAX_STATE)
     ap.add_argument("--max_branch", type=int, default=MAX_BRANCH)
     ap.add_argument("--out", default=None)
+    ap.add_argument("--rows", default=None,
+                    help="also write one JSON line per question (idx, qid, gold, pred, option probabilities), "
+                         "so the predictions can be rescored against other labels without re-running")
     a = ap.parse_args()
     if a.split == "test" and not a.allow_test:
         raise SystemExit("test split is locked: pass --allow-test to read it")
@@ -104,7 +107,8 @@ def main():
             p = np.asarray(p, dtype=float)
             j = int(p.argmax())
             g = keys.index(gold_key(q))
-            rows.append({"qid": qid, "type": q["type"], "gold": keys[g], "pred": keys[j],
+            rows.append({"idx": req.get("idx"), "qid": qid, "type": q["type"], "gold": keys[g], "pred": keys[j],
+                         "probs": dict(zip(keys, (round(float(x), 6) for x in p))),
                          "correct": j == g, "p_gold": float(p[g]), "conf": float(p[j]),
                          "brier": float(((p - np.eye(len(keys))[g]) ** 2).sum()),
                          "level_err": abs(j - g) if q["type"] == "score" else None})
@@ -167,6 +171,12 @@ def main():
         json.dump(report, f, indent=2)
     print(json.dumps({k: v for k, v in report.items() if k != "per_question"}, indent=2))
     print(f"wrote {out}")
+    if a.rows:
+        os.makedirs(os.path.dirname(a.rows) or ".", exist_ok=True)
+        with open(a.rows, "w") as f:
+            for r in rows:
+                f.write(json.dumps({k: r[k] for k in ("idx", "qid", "type", "gold", "pred", "probs")}) + "\n")
+        print(f"wrote {a.rows}")
 
 
 if __name__ == "__main__":

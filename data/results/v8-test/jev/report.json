@@ -3,29 +3,29 @@
   "model": "jev-1.13.0",
   "split": "test",
   "records_scored": 2895,
-  "questions_scored": 26286,
-  "records_missing": 0,
+  "questions_scored": 26228,
+  "records_missing": 5321,
   "request_errors": 0,
-  "micro_accuracy": 0.6016,
-  "macro_accuracy_over_questions": 0.6097,
+  "micro_accuracy": 0.7729,
+  "macro_accuracy_over_questions": 0.7887,
   "by_type": {
     "noul": {
       "questions": 5,
       "n": 14475,
-      "micro_accuracy": 0.7346,
-      "brier": 0.4161
+      "micro_accuracy": 0.8115,
+      "brier": 0.2789
     },
     "choice": {
       "questions": 3,
       "n": 6516,
-      "micro_accuracy": 0.4851,
-      "brier": 0.92
+      "micro_accuracy": 0.7623,
+      "brier": 0.3806
     },
     "score": {
       "questions": 3,
-      "n": 5295,
-      "micro_accuracy": 0.3815,
-      "brier": 1.0302
+      "n": 5237,
+      "micro_accuracy": 0.6796,
+      "brier": 0.4819
     }
   },
   "runtime": {
@@ -41,93 +41,93 @@
     "hospital_admission": {
       "type": "noul",
       "n": 2895,
-      "accuracy": 0.7986,
-      "macro_f1": 0.681,
-      "brier": 0.3111,
+      "accuracy": 0.9002,
+      "macro_f1": 0.8611,
+      "brier": 0.1335,
       "mean_confidence": 0.9008
     },
     "surgical_management": {
       "type": "noul",
       "n": 2895,
-      "accuracy": 0.8097,
-      "macro_f1": 0.7091,
-      "brier": 0.3331,
+      "accuracy": 0.837,
+      "macro_f1": 0.7472,
+      "brier": 0.2746,
       "mean_confidence": 0.9503
     },
     "drug_therapy": {
       "type": "noul",
       "n": 2895,
-      "accuracy": 0.6964,
-      "macro_f1": 0.694,
-      "brier": 0.5237,
+      "accuracy": 0.82,
+      "macro_f1": 0.8179,
+      "brier": 0.2722,
       "mean_confidence": 0.9216
     },
     "prior_comorbidity": {
       "type": "noul",
       "n": 2895,
-      "accuracy": 0.7368,
-      "macro_f1": 0.6945,
-      "brier": 0.3763,
+      "accuracy": 0.8339,
+      "macro_f1": 0.8272,
+      "brier": 0.2452,
       "mean_confidence": 0.8758
     },
     "follow_up_planned": {
       "type": "noul",
       "n": 2895,
-      "accuracy": 0.6314,
-      "macro_f1": 0.5332,
-      "brier": 0.5364,
+      "accuracy": 0.6663,
+      "macro_f1": 0.6547,
+      "brier": 0.4688,
       "mean_confidence": 0.833
     },
     "primary_diagnostic_modality": {
       "type": "choice",
       "n": 2895,
-      "accuracy": 0.4898,
-      "macro_f1": 0.3442,
-      "brier": 0.9084,
+      "accuracy": 0.7651,
+      "macro_f1": 0.6247,
+      "brier": 0.3665,
       "mean_confidence": 0.9024
     },
     "principal_medical_therapy": {
       "type": "choice",
       "n": 2895,
-      "accuracy": 0.3655,
-      "macro_f1": 0.3255,
-      "brier": 1.1392,
+      "accuracy": 0.7081,
+      "macro_f1": 0.5501,
+      "brier": 0.4783,
       "mean_confidence": 0.8986
     },
     "smoking_status": {
       "type": "choice",
       "n": 726,
-      "accuracy": 0.9435,
-      "macro_f1": 0.8756,
-      "brier": 0.0918,
+      "accuracy": 0.9669,
+      "macro_f1": 0.9288,
+      "brier": 0.0474,
       "mean_confidence": 0.9734
     },
     "symptom_severity": {
       "type": "score",
       "n": 990,
-      "accuracy": 0.5939,
-      "macro_f1": 0.4024,
-      "brier": 0.681,
+      "accuracy": 0.8091,
+      "macro_f1": 0.656,
+      "brier": 0.2803,
       "mean_confidence": 0.8789,
-      "mae_levels": 0.5062
+      "mae_levels": 0.2287
     },
     "treatment_response": {
       "type": "score",
-      "n": 1410,
-      "accuracy": 0.2865,
-      "macro_f1": 0.2751,
-      "brier": 1.2158,
-      "mean_confidence": 0.8618,
-      "mae_levels": 0.9281
+      "n": 1352,
+      "accuracy": 0.7803,
+      "macro_f1": 0.7581,
+      "brier": 0.331,
+      "mean_confidence": 0.8672,
+      "mae_levels": 0.27
     },
     "diagnostic_workup_intensity": {
       "type": "score",
       "n": 2895,
-      "accuracy": 0.3551,
-      "macro_f1": 0.3272,
-      "brier": 1.0592,
+      "accuracy": 0.5883,
+      "macro_f1": 0.4861,
+      "brier": 0.6214,
       "mean_confidence": 0.8539,
-      "mae_levels": 0.7537
+      "mae_levels": 0.4708
     }
   }
 }
