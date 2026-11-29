@@ -1,0 +1,142 @@
+{
+  "labels": "relabelled with data/medjev/prompt/labeling_prompt.txt",
+  "records_written": {
+    "train": 23719,
+    "development": 2997,
+    "test": 2895
+  },
+  "questions_written": {
+    "train": {
+      "hospital_admission": 23719,
+      "surgical_management": 23719,
+      "drug_therapy": 23719,
+      "prior_comorbidity": 23719,
+      "follow_up_planned": 23719,
+      "primary_diagnostic_modality": 23719,
+      "principal_medical_therapy": 23719,
+      "smoking_status": 23719,
+      "symptom_severity": 23707,
+      "treatment_response": 21449,
+      "diagnostic_workup_intensity": 23719
+    },
+    "development": {
+      "hospital_admission": 2997,
+      "surgical_management": 2997,
+      "drug_therapy": 2997,
+      "prior_comorbidity": 2997,
+      "follow_up_planned": 2997,
+      "primary_diagnostic_modality": 2997,
+      "principal_medical_therapy": 2997,
+      "smoking_status": 2997,
+      "symptom_severity": 2993,
+      "treatment_response": 2704,
+      "diagnostic_workup_intensity": 2997
+    },
+    "test": {
+      "hospital_admission": 2895,
+      "surgical_management": 2895,
+      "drug_therapy": 2895,
+      "prior_comorbidity": 2895,
+      "follow_up_planned": 2895,
+      "primary_diagnostic_modality": 2895,
+      "principal_medical_therapy": 2895,
+      "smoking_status": 2895,
+      "symptom_severity": 2895,
+      "treatment_response": 2599,
+      "diagnostic_workup_intensity": 2895
+    }
+  },
+  "total_questions": {
+    "train": 258627,
+    "development": 32670,
+    "test": 31549
+  },
+  "label_source": {
+    "train": {
+      "codex-v8": 7934,
+      "chatgpt-chat-mcp-v8": 250693
+    },
+    "development": {
+      "codex-v8": 32670
+    },
+    "test": {
+      "v8": 31549
+    }
+  },
+  "label_distribution": {
+    "hospital_admission": {
+      "True": 21504,
+      "False": 8107
+    },
+    "surgical_management": {
+      "True": 21525,
+      "False": 8086
+    },
+    "drug_therapy": {
+      "True": 17119,
+      "False": 12492
+    },
+    "prior_comorbidity": {
+      "True": 18952,
+      "False": 10659
+    },
+    "follow_up_planned": {
+      "True": 22787,
+      "False": 6824
+    },
+    "primary_diagnostic_modality": {
+      "histopathology": 10759,
+      "imaging": 9749,
+      "not_reported": 3019,
+      "laboratory": 2072,
+      "other": 1312,
+      "functional_testing": 1150,
+      "genetic_molecular": 1034,
+      "endoscopy": 516
+    },
+    "principal_medical_therapy": {
+      "surgery": 16019,
+      "other_pharmacotherapy": 5890,
+      "antimicrobial": 2860,
+      "supportive_palliative": 2187,
+      "none_recorded": 958,
+      "chemotherapy": 939,
+      "other": 391,
+      "radiotherapy": 367
+    },
+    "smoking_status": {
+      "not_documented": 26038,
+      "never": 1714,
+      "current": 1383,
+      "former": 476
+    },
+    "symptom_severity": {
+      "2": 18862,
+      "1": 9262,
+      "0": 1471
+    },
+    "treatment_response": {
+      "2": 15177,
+      "1": 8181,
+      "0": 3394
+    },
+    "diagnostic_workup_intensity": {
+      "2": 14428,
+      "1": 11234,
+      "0": 3949
+    }
+  },
+  "question_types": {
+    "hospital_admission": "noul",
+    "surgical_management": "noul",
+    "drug_therapy": "noul",
+    "prior_comorbidity": "noul",
+    "follow_up_planned": "noul",
+    "primary_diagnostic_modality": "choice",
+    "principal_medical_therapy": "choice",
+    "smoking_status": "choice",
+    "symptom_severity": "score",
+    "treatment_response": "score",
+    "diagnostic_workup_intensity": "score"
+  }
+}

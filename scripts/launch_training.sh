@@ -45,7 +45,7 @@ echo "$(date -Is) starting training on GPU $GPU -> $OUT (log: $LOG)"
 CUDA_VISIBLE_DEVICES="$GPU" nohup "$PY" -m medjev.train \
   --out "$OUT" \
   --base Qwen3.5-0.8B-Base \
-  --data data/medjev-v1/train.jsonl \
+  --data data/medjev/train.jsonl \
   --epochs 2 \
   --questions_per_record 4 \
   --max_state 1024 \

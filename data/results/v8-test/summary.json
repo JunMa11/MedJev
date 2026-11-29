@@ -1,0 +1,295 @@
+{
+ "split": "test, prompt-v8 labels, 2,895 notes, 31,549 questions",
+ "bootstrap": "1000 resamples of notes, seed 0, 2.5/97.5 percentiles",
+ "systems": {
+  "medjev_0.8b_v8": {
+   "micro": 0.9058,
+   "micro_ci": [
+    0.9019,
+    0.9093
+   ],
+   "macro": 0.9052,
+   "macro_ci": [
+    0.9012,
+    0.9086
+   ],
+   "by_question": {
+    "diagnostic_workup_intensity": {
+     "acc": 0.8328,
+     "ci": [
+      0.8193,
+      0.8459
+     ]
+    },
+    "drug_therapy": {
+     "acc": 0.9485,
+     "ci": [
+      0.9402,
+      0.9568
+     ]
+    },
+    "follow_up_planned": {
+     "acc": 0.9351,
+     "ci": [
+      0.9264,
+      0.944
+     ]
+    },
+    "hospital_admission": {
+     "acc": 0.9541,
+     "ci": [
+      0.9461,
+      0.9613
+     ]
+    },
+    "primary_diagnostic_modality": {
+     "acc": 0.8774,
+     "ci": [
+      0.8656,
+      0.8881
+     ]
+    },
+    "principal_medical_therapy": {
+     "acc": 0.8566,
+     "ci": [
+      0.8439,
+      0.8687
+     ]
+    },
+    "prior_comorbidity": {
+     "acc": 0.905,
+     "ci": [
+      0.8946,
+      0.9157
+     ]
+    },
+    "smoking_status": {
+     "acc": 0.9959,
+     "ci": [
+      0.9931,
+      0.9979
+     ]
+    },
+    "surgical_management": {
+     "acc": 0.9534,
+     "ci": [
+      0.9454,
+      0.961
+     ]
+    },
+    "symptom_severity": {
+     "acc": 0.8618,
+     "ci": [
+      0.8497,
+      0.8746
+     ]
+    },
+    "treatment_response": {
+     "acc": 0.8365,
+     "ci": [
+      0.8232,
+      0.8509
+     ]
+    }
+   }
+  },
+  "qwen3.5_4b_instruct": {
+   "micro": 0.7797,
+   "micro_ci": [
+    0.7748,
+    0.7848
+   ],
+   "macro": 0.7792,
+   "macro_ci": [
+    0.7744,
+    0.7843
+   ],
+   "by_question": {
+    "diagnostic_workup_intensity": {
+     "acc": 0.6007,
+     "ci": [
+      0.5824,
+      0.619
+     ]
+    },
+    "drug_therapy": {
+     "acc": 0.8694,
+     "ci": [
+      0.8563,
+      0.8819
+     ]
+    },
+    "follow_up_planned": {
+     "acc": 0.6915,
+     "ci": [
+      0.6753,
+      0.7085
+     ]
+    },
+    "hospital_admission": {
+     "acc": 0.8663,
+     "ci": [
+      0.8539,
+      0.8788
+     ]
+    },
+    "primary_diagnostic_modality": {
+     "acc": 0.734,
+     "ci": [
+      0.7185,
+      0.7492
+     ]
+    },
+    "principal_medical_therapy": {
+     "acc": 0.6905,
+     "ci": [
+      0.6729,
+      0.7085
+     ]
+    },
+    "prior_comorbidity": {
+     "acc": 0.7972,
+     "ci": [
+      0.7831,
+      0.8111
+     ]
+    },
+    "smoking_status": {
+     "acc": 0.9782,
+     "ci": [
+      0.9727,
+      0.9834
+     ]
+    },
+    "surgical_management": {
+     "acc": 0.8933,
+     "ci": [
+      0.8822,
+      0.905
+     ]
+    },
+    "symptom_severity": {
+     "acc": 0.7192,
+     "ci": [
+      0.704,
+      0.7354
+     ]
+    },
+    "treatment_response": {
+     "acc": 0.7311,
+     "ci": [
+      0.7142,
+      0.7474
+     ]
+    }
+   }
+  },
+  "qwen3.5_0.8b_instruct": {
+   "micro": 0.656,
+   "micro_ci": [
+    0.6509,
+    0.6611
+   ],
+   "macro": 0.6558,
+   "macro_ci": [
+    0.6507,
+    0.661
+   ],
+   "by_question": {
+    "diagnostic_workup_intensity": {
+     "acc": 0.5237,
+     "ci": [
+      0.5047,
+      0.5427
+     ]
+    },
+    "drug_therapy": {
+     "acc": 0.8176,
+     "ci": [
+      0.8038,
+      0.8318
+     ]
+    },
+    "follow_up_planned": {
+     "acc": 0.553,
+     "ci": [
+      0.5344,
+      0.5696
+     ]
+    },
+    "hospital_admission": {
+     "acc": 0.7081,
+     "ci": [
+      0.6919,
+      0.7244
+     ]
+    },
+    "primary_diagnostic_modality": {
+     "acc": 0.5537,
+     "ci": [
+      0.5344,
+      0.5713
+     ]
+    },
+    "principal_medical_therapy": {
+     "acc": 0.4287,
+     "ci": [
+      0.41,
+      0.4466
+     ]
+    },
+    "prior_comorbidity": {
+     "acc": 0.7358,
+     "ci": [
+      0.7202,
+      0.752
+     ]
+    },
+    "smoking_status": {
+     "acc": 0.8549,
+     "ci": [
+      0.8418,
+      0.868
+     ]
+    },
+    "surgical_management": {
+     "acc": 0.8791,
+     "ci": [
+      0.867,
+      0.8908
+     ]
+    },
+    "symptom_severity": {
+     "acc": 0.5188,
+     "ci": [
+      0.5002,
+      0.5371
+     ]
+    },
+    "treatment_response": {
+     "acc": 0.6406,
+     "ci": [
+      0.623,
+      0.6576
+     ]
+    }
+   }
+  }
+ },
+ "paired_diff_medjev_minus_4b_instruct": {
+  "micro": 0.1262,
+  "ci": [
+   0.1213,
+   0.1314
+  ]
+ },
+ "majority_micro": 0.6198,
+ "jev_subset": {
+  "pairs": 26228,
+  "note": "hosted Jev answers (paid once, Oct 2026) cover only the questions the old labels had; every system scored on those pairs",
+  "medjev_0.8b_v8": 0.9049,
+  "qwen3.5_4b_instruct": 0.7693,
+  "qwen3.5_0.8b_instruct": 0.6474,
+  "jev_raw": 0.7729
+ }
+}

@@ -1,0 +1,120 @@
+{
+  "model": "Qwen/Qwen3.5-0.8B",
+  "split": "test",
+  "records": 2895,
+  "prompts": 31549,
+  "mode": "one prompt per question, chat template, non-thinking",
+  "batch_size": 16,
+  "dtype": "bf16",
+  "decoding": "greedy, stop at first }",
+  "max_note_tokens": 2048,
+  "mean_new_tokens": 12.4,
+  "wall_seconds": 1311.9,
+  "batched_vs_single_check": {
+    "prompts": 16,
+    "answers_matching": 16,
+    "answers": 16
+  },
+  "micro_accuracy": 0.656,
+  "invalid_rate": 0.0406,
+  "questions": 31549,
+  "by_type": {
+    "noul": {
+      "questions": 5,
+      "n": 14475,
+      "micro_accuracy": 0.7387,
+      "invalid_rate": 0.0027
+    },
+    "choice": {
+      "questions": 3,
+      "n": 8685,
+      "micro_accuracy": 0.6124,
+      "invalid_rate": 0.1286
+    },
+    "score": {
+      "questions": 3,
+      "n": 8389,
+      "micro_accuracy": 0.5582,
+      "invalid_rate": 0.0149
+    }
+  },
+  "per_question": {
+    "primary_diagnostic_modality": {
+      "type": "choice",
+      "n": 2895,
+      "accuracy": 0.5537,
+      "invalid_rate": 0.0107,
+      "majority_class": 0.3668
+    },
+    "principal_medical_therapy": {
+      "type": "choice",
+      "n": 2895,
+      "accuracy": 0.4287,
+      "invalid_rate": 0.2888,
+      "majority_class": 0.5475
+    },
+    "smoking_status": {
+      "type": "choice",
+      "n": 2895,
+      "accuracy": 0.8549,
+      "invalid_rate": 0.0864,
+      "majority_class": 0.8746
+    },
+    "drug_therapy": {
+      "type": "noul",
+      "n": 2895,
+      "accuracy": 0.8176,
+      "invalid_rate": 0.0017,
+      "majority_class": 0.561
+    },
+    "follow_up_planned": {
+      "type": "noul",
+      "n": 2895,
+      "accuracy": 0.553,
+      "invalid_rate": 0.0,
+      "majority_class": 0.753
+    },
+    "hospital_admission": {
+      "type": "noul",
+      "n": 2895,
+      "accuracy": 0.7081,
+      "invalid_rate": 0.0031,
+      "majority_class": 0.724
+    },
+    "prior_comorbidity": {
+      "type": "noul",
+      "n": 2895,
+      "accuracy": 0.7358,
+      "invalid_rate": 0.0048,
+      "majority_class": 0.6166
+    },
+    "surgical_management": {
+      "type": "noul",
+      "n": 2895,
+      "accuracy": 0.8791,
+      "invalid_rate": 0.0038,
+      "majority_class": 0.7171
+    },
+    "diagnostic_workup_intensity": {
+      "type": "score",
+      "n": 2895,
+      "accuracy": 0.5237,
+      "invalid_rate": 0.0159,
+      "majority_class": 0.4687
+    },
+    "symptom_severity": {
+      "type": "score",
+      "n": 2895,
+      "accuracy": 0.5188,
+      "invalid_rate": 0.0,
+      "majority_class": 0.6352
+    },
+    "treatment_response": {
+      "type": "score",
+      "n": 2599,
+      "accuracy": 0.6406,
+      "invalid_rate": 0.0304,
+      "majority_class": 0.5456
+    }
+  }
+}

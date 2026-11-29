@@ -22,6 +22,20 @@ https://github.com/user-attachments/assets/5e242713-8771-47c4-ab49-8bb5ba27ad41
 | **Adding a new field** | Needs a few hundred example charts labelled first, then a few hours of retraining. | Just describe the new field in a sentence. |
 | **Asking anything else** | It only answers the fields it was built for. | Summarise, explain, draft, and answer open-ended questions. |
 
+## Results
+
+Test split (2,895 notes, 31,549 questions), scored against the relabelled dataset in `data/medjev/`; 95% CIs over notes.
+
+| Model | Accuracy |
+|---|---|
+| **MedJev 0.8B** | **0.906** (0.902-0.909) |
+| Qwen3.5-4B instruct | 0.780 (0.775-0.785) |
+| Qwen3.5-0.8B instruct | 0.656 (0.651-0.661) |
+| Majority answer | 0.620 |
+
+MedJev answers all 11 questions of a note in 181 ms (median, one 40 GB H100 slice). Per-question accuracy, the hosted Jev
+comparison and the commands are in [`data/results/`](data/results/).
+
 ---
 
 ## Installation
@@ -52,7 +66,10 @@ echo 'TYPESAFE_API_KEY=apikey_...' > .env && chmod 600 .env
 
 ## Training
 
-The dataset is ready for training at `data/medjev-v1/` (23,719 / 2,997 / 2,895 records from [Augmented Clinical Notes](https://huggingface.co/datasets/AGBonnet/augmented-clinical-notes))
+The dataset is ready for training at `data/medjev/` (23,719 / 2,997 / 2,895 records from [Augmented Clinical Notes](https://huggingface.co/datasets/AGBonnet/augmented-clinical-notes)).
+We relabelled every note: GPT read each note in full and answered all 11 questions following one written prompt,
+[`data/medjev/prompt/labeling_prompt.txt`](data/medjev/prompt/labeling_prompt.txt). Label counts are in `data/medjev/stats.json`.
+The original labels from the source dataset are kept in `data/medjev-v1/`. Test results on the new labels are in [`data/results/`](data/results/).
 
 ```bash
 # download Qwen3.5-0.8B-Base
