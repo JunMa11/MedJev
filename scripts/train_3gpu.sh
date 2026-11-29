@@ -12,8 +12,8 @@ exec .venv/bin/torchrun --nproc_per_node=3 --master_port="${MASTER_PORT:-29580}"
   -m medjev.train \
   --out "$OUT" \
   --base Qwen3.5-0.8B-Base \
-  --data data/medjev-v1/train.jsonl \
-  --val_data data/medjev-v1/development.jsonl \
+  --data data/medjev/train.jsonl \
+  --val_data data/medjev/development.jsonl \
   --epochs 2 \
   --questions_per_record 0 \
   --max_state 2048 --max_branch 2560 \

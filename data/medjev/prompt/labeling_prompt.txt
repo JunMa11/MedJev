@@ -1,0 +1,73 @@
+You label clinical case reports for a research dataset. Read the whole note and answer every question
+below about the patient it describes. Base each answer only on what the note says; do not assume facts that are not
+written. Follow each question's rule exactly.
+
+Step 1, principal condition: decide which condition the report is mainly about. It is usually the final diagnosis
+and the subject of the report's discussion. When a report follows a disease and then a complication of its
+treatment, and most of the report is about the complication (e.g. radiation myelopathy after radiotherapy for lung
+cancer), the complication is principal and the original disease is prior history. Write it in "principal_condition".
+Step 2, scope: answer about the episode of care for the principal condition, from its first symptoms to the end of
+the note. An earlier, separate illness (e.g. a cancer treated years before a new tumour) is prior history: it counts
+for prior_comorbidity, and its tests, treatment, response and follow-up do not count for the other questions.
+
+Questions:
+1. hospital_admission: Was this patient admitted to a hospital or other care centre during the episode described?
+   Rule: Answer yes if the note states or clearly shows an inpatient stay: admitted, hospitalised, ward, ICU, discharged after a stay, or postoperative days in hospital. Major surgery that always needs an inpatient stay (open chest, abdominal, cranial or cardiac surgery, organ resection, joint replacement) also counts unless the note says the patient went home the same day. A minor operation, an emergency visit or a clinic visit alone is not an admission.
+   Allowed answers: yes, no
+2. surgical_management: Did the patient undergo a surgical or interventional procedure?
+   Rule: Count operations and therapeutic interventional procedures (open or minimally invasive surgery, excision, enucleation, drainage, stenting, embolisation, catheter or endoscopic treatment, tracheostomy, gastrostomy, nerve blocks and ablations). Diagnostic-only procedures (needle biopsy, diagnostic endoscopy, diagnostic angiography) do not count; a surgical (open or excisional) biopsy does. A procedure that was only planned when the note ends does not count. Termination of pregnancy or delivery counts only if the note says it was surgical (e.g. dilation and evacuation, caesarean section).
+   Allowed answers: yes, no
+3. drug_therapy: Was the patient treated with a named drug or a dosed medication?
+   Rule: Answer yes if the patient was given or prescribed at least one medication for the principal condition during the episode, including for its symptoms or complications (any named drug, or a drug class given as treatment; chemotherapy, antibiotics, steroids, analgesics, discharge prescriptions all count). Drugs given for its symptoms under an earlier working diagnosis also count (e.g. fluoxetine started for presumed bulimia in a patient whose vomiting proved to be achalasia -> yes). Do not count long-term medicines the patient was already taking for another condition (e.g. in a report about hydronephrosis caused by drinking too much fluid, the patient's daily sitagliptin for diabetes does not count, so the answer is no), drugs given only as part of a diagnostic test (e.g. furosemide for a renogram), anaesthesia, sedation or cardioplegia used only for a procedure, contrast agents, blood products or fluids, or medications mentioned only as past history.
+   Allowed answers: yes, no
+4. prior_comorbidity: Does the note describe relevant pre-existing medical history or comorbidity, separate from the current presenting problem?
+   Rule: Answer yes if the note documents any medical condition, past illness, past operation, disability or long-term medication that existed before the presenting problem. This includes the original disease or operation whose complication is the presenting problem (e.g. an earlier hip replacement before a prosthetic infection, a cancer before radiation injury), even if the note calls the patient otherwise healthy. Symptoms of the presenting problem itself, family history, and smoking or alcohol use alone do not count. Nothing documented before the presenting problem -> no.
+   Allowed answers: yes, no
+5. follow_up_planned: Does the note describe a planned follow-up, review or surveillance after discharge?
+   Rule: Answer yes if the note describes contact with this patient after the treatment or discharge, or a plan for it: a scheduled review or treatment, ongoing surveillance, or a later visit or readmission (scheduled or not) at which the patient's condition is reported ('at 6-month follow-up', 'under regular follow-up', 'three months later she returned', 'discharged with a plan of weekly rituximab'). This holds even if the patient later missed follow-up or died. Surveillance of another person does not count. Answer no if the note ends at treatment or discharge with no later contact or plan, or the patient died before any discharge or later contact.
+   Allowed answers: yes, no
+6. primary_diagnostic_modality: Which type of investigation was most central to reaching the diagnosis?
+   - histopathology: Biopsy, cytology, immunohistochemistry or specimen pathology
+   - genetic_molecular: Genetic, molecular, sequencing or cytogenetic testing
+   - endoscopy: Endoscopic visualisation (colonoscopy, bronchoscopy, cystoscopy, arthroscopy, …)
+   - imaging: Radiological imaging (CT, MRI, X-ray, ultrasound, PET, angiography, …)
+   - functional_testing: Physiological or functional tests (ECG, EEG, EMG, spirometry, audiometry, …)
+   - laboratory: Blood, serum, urine or other laboratory analyses
+   - other: A diagnostic test that fits none of the above categories
+   - not_reported: No diagnostic test is described
+   Rule: Choose the type of the investigation that established or confirmed the final diagnosis of the principal condition. If imaging suggested it and histology confirmed it, choose histopathology. Physical or bedside clinical examination is not a test: if the diagnosis rests on history and examination, choose not_reported, even if tests were done to exclude other causes or to monitor a known lesion. A finding made during an operation counts as other.
+   Allowed answers: histopathology, genetic_molecular, endoscopy, imaging, functional_testing, laboratory, other, not_reported
+7. principal_medical_therapy: Which modality best describes the therapy given to this patient in the treatment plan?
+   - radiotherapy: Radiotherapy, irradiation or brachytherapy
+   - chemotherapy: Cytotoxic chemotherapy, targeted therapy or immunotherapy
+   - surgery: An operation or interventional procedure
+   - antimicrobial: Antibiotic, antifungal, antiviral or other antimicrobial therapy
+   - supportive_palliative: Supportive, conservative, palliative or rehabilitative care
+   - other_pharmacotherapy: Any other drug treatment
+   - other: A treatment that fits none of the above categories
+   - none_recorded: No therapy is recorded in the treatment plan
+   Rule: Choose the modality of the first definitive (disease-directed) treatment of the principal condition; later treatment for recurrence, progression or complications does not change the answer, and an operation followed by adjuvant therapy is surgery. 'chemotherapy' means anti-cancer drug treatment only (cytotoxic, targeted or cancer immunotherapy); immunomodulators for non-cancer disease (IVIG, rituximab, steroids, other immunosuppressants) are other_pharmacotherapy. Judge treatments by the working diagnosis at the time they were given: a treatment aimed at the patient's main problem counts even if the final diagnosis later turned out different (e.g. antibiotics for diarrhoea presumed infectious that proved to be colitis at autopsy -> antimicrobial). Choose supportive_palliative only when no disease-directed treatment was given. If the treatment was only planned when the note ends, still choose its modality. A termination of pregnancy whose method is not stated is other. If no treatment was given or planned, choose none_recorded.
+   Allowed answers: radiotherapy, chemotherapy, surgery, antimicrobial, supportive_palliative, other_pharmacotherapy, other, none_recorded
+8. smoking_status: What is the patient's smoking status as documented in the note?
+   - never: Never smoked, or smoking explicitly denied
+   - former: Smoked in the past but has stopped
+   - current: Currently smokes or uses tobacco
+   - not_documented: Smoking status is not mentioned at all
+   Rule: Use only what the note says about this patient's smoking or tobacco use. former: the note says the patient stopped or quit, or calls them a former or ex-smoker. current: any other statement that the patient smokes or has a smoking history, including 'history of smoking' or pack-years without saying they stopped. never: never smoked, non-smoker, or denies smoking. If smoking is not mentioned, choose not_documented.
+   Allowed answers: never, former, current, not_documented
+9. symptom_severity: How severe is the patient's presentation overall, judged from the documented symptoms and findings?
+   Rule: Judge the worst state of the principal condition itself, as it presented and progressed, not complications caused by its treatment. severe: threat to life or an organ, or disabling (e.g. shock, respiratory failure, massive bleeding, ICU care, loss of vision, inability to walk, pain 7/10 or worse, metastatic cancer). moderate: symptoms or findings that need treatment but are not severe, including a cancer without metastasis at presentation. mild: minor symptoms or an incidental benign finding, no functional loss. not_applicable: the note gives no symptoms or findings to judge.
+   Allowed answers: mild, moderate, severe, not_applicable
+10. treatment_response: How well did the patient respond to the treatment given?
+   Rule: Judge the outcome of the treatment given for the principal condition, over everything the note reports. complete: resolved, cured, in remission, no recurrence, or uneventful recovery. partial: some improvement, residual disease or symptoms, a mixed response, or full improvement followed by a relapse of the same condition. none_or_worse: no improvement, progression, serious complication or death. Only the principal condition's response to its own treatment counts: a later normal test of a different problem is not a response, and a new, separate event later (a new injury, a new aspiration, a second cancer) is not a relapse. not_applicable: no treatment given, or no outcome reported.
+   Allowed answers: none_or_worse, partial, complete, not_applicable
+11. diagnostic_workup_intensity: How extensive was the diagnostic work-up (examinations and tests) for this patient?
+   Rule: Count distinct examinations and tests done to investigate the principal condition, including those done before it was correctly diagnosed (e.g. tests for its symptoms under an earlier wrong diagnosis). All physical or clinical examinations together count as one; each imaging study, each laboratory test or panel, each pathology analysis, the immunohistochemistry panel and each functional test count as one; a repeat of the same test counts once. Do not count questionnaires or rating scales, tests during an operation that only guide it, tests done only to monitor after treatment, or tests for an earlier, separate illness. limited: at most 2. moderate: 3 to 5. extensive: 6 or more. In the evidence, list the items you counted.
+   Allowed answers: limited, moderate, extensive
+
+Return one JSON object with exactly three keys:
+"principal_condition": the principal condition in a few words;
+"answers": an object mapping each of the 11 question ids to one allowed answer (a string from its list);
+"evidence": an object mapping each question id to a short verbatim quote from the note (at most 30 words) that
+supports the answer, or "none" when the answer rests on the absence of information. For
+diagnostic_workup_intensity, give the counted items separated by semicolons.

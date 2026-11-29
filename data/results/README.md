@@ -2,6 +2,8 @@
 
 Every number here is on the **test split** (2,895 notes, 31,549 questions), scored against the
 prompt-v8 labels: each note was read in full and answered on all 11 questions with one written prompt.
+The labels are in [`data/medjev/`](../medjev/) and the prompt in
+[`data/medjev/prompt/labeling_prompt.txt`](../medjev/prompt/labeling_prompt.txt).
 A hand check of 120 sampled test answers (3 per answer value) found 2 wrong (1.7%).
 
 | System | Test micro accuracy (95% CI) | Macro over questions |
@@ -66,14 +68,14 @@ Jev's median latency was 284 ms per note over the network.
 
 ```bash
 # MedJev 0.8B
-python -m medjev.evaluate --run runs/medjev-0.8b-v8 --data data/medjev-v1-codexv8 --split test --allow-test \
+python -m medjev.evaluate --run runs/medjev-0.8b-v8 --data data/medjev --split test --allow-test \
     --out data/results/v8-test/medjev-0.8b-v8/report.json --rows data/results/v8-test/medjev-0.8b-v8/rows.jsonl
 
 # prompt baselines (instruct models, one question per prompt)
 python -m medjev.prompt_baseline --per-question --chat --few-shot 0 --model Qwen/Qwen3.5-4B \
-    --data data/medjev-v1-codexv8 --split test --allow-test --batch-size 8 --max-new-tokens 64 \
+    --data data/medjev --split test --allow-test --batch-size 8 --max-new-tokens 64 \
     --out data/results/v8-test/qwen3.5-4b-instruct-perq
 
 # hosted Jev, replayed from the saved answers
-python -m medjev.eval_jev --split test --data data/medjev-v1-codexv8 --out data/results/v8-test/jev/report.json
+python -m medjev.eval_jev --split test --data data/medjev --out data/results/v8-test/jev/report.json
 ```
