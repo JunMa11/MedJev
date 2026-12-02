@@ -3,7 +3,7 @@
 Every number here is on the **test split** (2,895 notes, 31,549 questions), scored against the
 prompt-v8 labels: each note was read in full and answered on all 11 questions with one written prompt.
 The labels are in [`data/medjev/`](../medjev/) and the prompt in
-[`data/medjev/prompt/labeling_prompt.txt`](../medjev/prompt/labeling_prompt.txt).
+[`data/medjev/labeling_prompt.txt`](../medjev/labeling_prompt.txt).
 A hand check of 120 sampled test answers (3 per answer value) found 2 wrong (1.7%).
 
 | System | Test micro accuracy (95% CI) | Macro over questions |

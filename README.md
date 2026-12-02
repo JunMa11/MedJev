@@ -68,8 +68,8 @@ echo 'TYPESAFE_API_KEY=apikey_...' > .env && chmod 600 .env
 
 The dataset is ready for training at `data/medjev/` (23,719 / 2,997 / 2,895 records from [Augmented Clinical Notes](https://huggingface.co/datasets/AGBonnet/augmented-clinical-notes)).
 We relabelled every note: GPT read each note in full and answered all 11 questions following one written prompt,
-[`data/medjev/prompt/labeling_prompt.txt`](data/medjev/prompt/labeling_prompt.txt). Label counts are in `data/medjev/stats.json`.
-The original labels from the source dataset are kept in `data/medjev-v1/`. Test results on the new labels are in [`data/results/`](data/results/).
+[`data/medjev/labeling_prompt.txt`](data/medjev/labeling_prompt.txt). Label counts are in `data/medjev/stats.json`.
+Test results on the new labels are in [`data/results/`](data/results/).
 
 ```bash
 # download Qwen3.5-0.8B-Base

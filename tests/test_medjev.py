@@ -20,7 +20,7 @@ from medjev.build_dataset import jsonl_line, split_of  # noqa: E402
 from medjev.labels import QUESTIONS, build_questions, parse_summary  # noqa: E402
 from medjev.train import class_weights, label_key, subsample_questions  # noqa: E402
 
-DATA = ROOT / "data" / "medjev-v1"
+DATA = ROOT / "data" / "medjev"
 
 
 # --------------------------------------------------------------------------- #

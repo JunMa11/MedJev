@@ -27,7 +27,7 @@ GRID_T = np.arange(0.5, 3.05, 0.1)
 
 
 def collect(split):
-    gold = {json.loads(l)["idx"]: json.loads(l) for l in open(f"data/medjev-v1/{split}.jsonl")}
+    gold = {json.loads(l)["idx"]: json.loads(l) for l in open(f"data/medjev/{split}.jsonl")}
     ans = {}
     for l in open(f"{RESULTS}/jev-{split}.jsonl"):
         r = json.loads(l)

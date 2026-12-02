@@ -57,7 +57,7 @@ def ece(conf, correct, bins=10):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--run", required=True, help="checkpoint directory (or Hub id)")
-    ap.add_argument("--data", default="data/medjev-v1")
+    ap.add_argument("--data", default="data/medjev")
     ap.add_argument("--split", default="development")
     ap.add_argument("--allow-test", action="store_true")
     ap.add_argument("--limit", type=int, default=0)

@@ -133,7 +133,7 @@ def summarize(lat, nq):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--data", default="data/medjev-v1")
+    ap.add_argument("--data", default="data/medjev")
     ap.add_argument("--split", default="test")
     ap.add_argument("--records", type=int, default=300)
     ap.add_argument("--jev-records", type=int, default=200)

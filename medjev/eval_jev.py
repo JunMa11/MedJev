@@ -44,7 +44,7 @@ def dist(answer, keys):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--split", default="test")
-    ap.add_argument("--data", default="data/medjev-v1")
+    ap.add_argument("--data", default="data/medjev")
     ap.add_argument("--run", default=None)
     ap.add_argument("--out", default=None)
     args = ap.parse_args()

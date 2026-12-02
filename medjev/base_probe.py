@@ -1,7 +1,7 @@
 """Zero-shot baseline: how well does the *base* Qwen3.5 model answer the MedJev
 questions with no fine-tuning, read out through next-token letter logits?
 
-Same readout as kev/scripts/base_mmlu_probe.py, over data/medjev-v1/*.jsonl:
+Same readout as kev/scripts/base_mmlu_probe.py, over data/medjev/*.jsonl:
 build `<note>\n<instructions>\nA. ...\nB. ...\nAnswer:` and softmax the logits
 of " A".." P" at the last position. This is the floor the fine-tuned MedJev
 pointer head has to beat.
@@ -96,7 +96,7 @@ def score(items, qtype):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default="Qwen3.5-0.8B-Base")
-    ap.add_argument("--data", default="data/medjev-v1")
+    ap.add_argument("--data", default="data/medjev")
     ap.add_argument("--split", default="development")
     ap.add_argument("--allow-test", action="store_true",
                     help="required to touch the test split, so it is never read by accident")

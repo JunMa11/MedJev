@@ -46,7 +46,7 @@ def load(split, root):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--split", default="development")
-    ap.add_argument("--data", default="data/medjev-v1")
+    ap.add_argument("--data", default="data/medjev")
     ap.add_argument("--allow-test", action="store_true")
     ap.add_argument("--conf", default="runs/baseline-conf.json",
                     help="where fitted confidences are stored (written on development, read otherwise)")

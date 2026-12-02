@@ -722,7 +722,7 @@ def main():
     ap.add_argument("--jev-model", default="jev-latest")
     ap.add_argument("--jev-source", choices=["auto", "cache", "live"], default="auto",
                     help="auto: replay data/results/jev-<split>.jsonl if it exists, else call the API")
-    ap.add_argument("--data", default="data/medjev-v1")
+    ap.add_argument("--data", default="data/medjev")
     ap.add_argument("--split", default="development")
     ap.add_argument("--cases", type=int, default=0,
                     help="expose only the first N records of the split (0 = all of it)")

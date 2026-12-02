@@ -1,5 +1,5 @@
 {
-  "labels": "relabelled with data/medjev/prompt/labeling_prompt.txt",
+  "labels": "relabelled with data/medjev/labeling_prompt.txt",
   "records_written": {
     "train": 23719,
     "development": 2997,

@@ -70,7 +70,7 @@ def call(payload, key, timeout, retries=5):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--split", default="test")
-    ap.add_argument("--data", default="data/medjev-v1")
+    ap.add_argument("--data", default="data/medjev")
     ap.add_argument("--allow-test", action="store_true")
     ap.add_argument("--model", default="jev-latest")
     ap.add_argument("--limit", type=int, default=None, help="first N unfinished records (pilot runs)")

@@ -238,7 +238,7 @@ class Generator:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True, help="local directory of a Qwen3.5 model (Base; the instruct one with --chat)")
-    ap.add_argument("--data", default="data/medjev-v1")
+    ap.add_argument("--data", default="data/medjev")
     ap.add_argument("--split", default="development")
     ap.add_argument("--allow-test", action="store_true")
     ap.add_argument("--limit", type=int, default=0)
